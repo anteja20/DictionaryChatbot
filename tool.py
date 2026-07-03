@@ -1,15 +1,19 @@
-dictionary = {
-    "python": "Python is a high-level programming language.",
-    "ai": "Artificial Intelligence is the simulation of human intelligence.",
-    "ml": "Machine Learning is a subset of AI.",
-    "llm": "Large Language Model is an AI model trained on huge text data.",
-    "api": "API stands for Application Programming Interface."
-}
+import requests
 
 def dictionary_tool(word):
-    word = word.lower()
+    url = f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}"
 
-    if word in dictionary:
-        return dictionary[word]
+    try:
+        response = requests.get(url)
 
-    return None
+        if response.status_code == 200:
+            data = response.json()
+            meaning = data[0]["meanings"][0]["definitions"][0]["definition"]
+            return meaning
+        else:
+            return None
+
+    except Exception:
+        return "Unable to fetch the meaning. Please try again."
+    
+    
